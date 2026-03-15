@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumeriCalc</title>
+    <!-- Style file link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>NumeriCalc</h1>
+        <nav>
+            <button onclick="showMethod('gauss')">Gauss Elimination</button>
+            <button onclick="showMethod('trapezoidal')">Trapezoidal Rule</button>
+            <button onclick="showMethod('runge')">Runge-Kutta 4</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="gauss" class="method-section">
+            <h2>Gauss Elimination Calculator</h2>
+            <label>Number of variables:
+                <input type="number" id="gauss-vars" min="2" max="10">
+            </label>
+            <button onclick="generateGaussMatrix()">Generate Matrix</button>
+            <div id="gauss-matrix"></div>
+            <button onclick="solveGauss()">Solve</button>
+            <div id="gauss-result"></div>
+        </section>
+
+        <section id="trapezoidal" class="method-section" style="display:none;">
+            <h2>Trapezoidal Rule Integration</h2>
+            <label>Function f(x):
+                <input type="text" id="trap-func" placeholder="e.g. Math.sin(x)">
+            </label><br>
+            <label>Lower bound (a):
+                <input type="number" id="trap-a">
+            </label><br>
+            <label>Upper bound (b):
+                <input type="number" id="trap-b">
+            </label><br>
+            <label>Intervals (n):
+                <input type="number" id="trap-n">
+            </label><br>
+            <button onclick="solveTrapezoidal()">Compute Integral</button>
+            <div id="trap-result"></div>
+        </section>
+
+        <section id="runge" class="method-section" style="display:none;">
+            <h2>Runge-Kutta 4th Order</h2>
+            <label>dy/dx = f(x,y):
+                <input type="text" id="rk-func" placeholder="e.g. x + y">
+            </label><br>
+            <label>x0:
+                <input type="number" id="rk-x0">
+            </label><br>
+            <label>y0:
+                <input type="number" id="rk-y0">
+            </label><br>
+            <label>Step size (h):
+                <input type="number" id="rk-h">
+            </label><br>
+            <label>Final x (xf):
+                <input type="number" id="rk-xf">
+            </label><br>
+            <button onclick="solveRungeKutta()">Compute</button>
+            <div id="rk-result" style="white-space: pre-wrap;"></div>
+        </section>
+    </main>
+
+    <!-- Script file link -->
+    <script src="script.js"></script>
+</body>
+</html>
